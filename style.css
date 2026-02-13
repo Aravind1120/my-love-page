@@ -1,0 +1,72 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #0d1b2a, #000);
+}
+
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.center {
+    margin-top: 170px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+.hidden {
+    display: none;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yesBtn {
+    background: #ff1e56;
+    color: white;
+    box-shadow: 0 0 20px pink;
+    animation: glow 1.5s infinite alternate;
+}
+
+#noBtn {
+    background: black;
+    color: white;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px pink; }
+    to { box-shadow: 0 0 30px white; }
+}
+
+/* Ring animation */
+.ring {
+    font-size: 100px;
+    animation: ringSpin 2s infinite alternate ease-in-out;
+}
+
+@keyframes ringSpin {
+    from { transform: rotate(-15deg) scale(1); }
+    to { transform: rotate(15deg) scale(1.2); }
+}
+
+#gameArea {
+    position: relative;
+    height: 400px;
+    margin-top: 20px;
+}

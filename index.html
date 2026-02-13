@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Forever 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #0d1b2a, #000);
+}
+
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.center {
+    margin-top: 170px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+.hidden {
+    display: none;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yesBtn {
+    background: #ff1e56;
+    color: white;
+    box-shadow: 0 0 20px pink;
+    animation: glow 1.5s infinite alternate;
+}
+
+#noBtn {
+    background: black;
+    color: white;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px pink; }
+    to { box-shadow: 0 0 30px white; }
+}
+
+/* Ring animation */
+.ring {
+    font-size: 100px;
+    animation: ringSpin 2s infinite alternate ease-in-out;
+}
+
+@keyframes ringSpin {
+    from { transform: rotate(-15deg) scale(1); }
+    to { transform: rotate(15deg) scale(1.2); }
+}
+
+#gameArea {
+    position: relative;
+    height: 400px;
+    margin-top: 20px;
+}
+
+.scrollable {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* Scrollbar styling for love letter */
+.scrollable::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+    background: pink;
+    border-radius: 3px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="app">
+
+    <!-- INTRO -->
+    <div id="intro" class="center">
+        <h1>Hey Beautiful ❤️</h1>
+        <p id="typing"></p>
+        <button onclick="startLove()">Enter My Heart 💖</button>
+    </div>
+
+    <!-- MAIN QUESTION -->
+    <div id="main" class="center hidden">
+        <h1>Will You Be My Valentine? 💘</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+            <button id="noBtn" onmouseover="moveButton()">NO 💔</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+/* =========================
+   🌌 STAR BACKGROUND
+========================= */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let stars = [];
+for (let i = 0; i < 200; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2,
+        alpha: Math.random(),
+        speed: Math.random() * 0.5
+    });
+}
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
+        ctx.fill();
+        star.y += star.speed;
+        if (star.y > canvas.height) star.y = 0;
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* =========================
+   💖 FLOATING HEARTS
+========================= */
+function floatingHearts() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = "20px";
+    heart.style.opacity = Math.random();
+    heart.style.transition = "4s linear";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.style.top = "-10vh", 100);
+    setTimeout(() => heart.remove(), 4000);
+}
+setInterval(floatingHearts, 900);
+
+/* =========================
+   💌 INTRO TYPING
+========================= */
+const text = "I made something special just for you...💗🧿";
+let index = 0;
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 40);
+    }
+}
+typeEffect();
+
+/* =========================
+   💘 BUTTON LOGIC
+========================= */
+let noClickCount = 0;
+function startLove() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+}
+function moveButton() {
+    const button = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const messages = [
+        "Really? 😢",
+        "Realllyyy??? 😭",
+        "You don't love me? 🥺",
+        "I'm not leaving you 😤",
+        "Click YES already 😭❤️",
+        "Stop playing 😡💖",
+        "Just press YES already 😤💖"
+    ];
+    button.innerText = messages[noClickCount % messages.length];
+    noClickCount++;
+    button.style.position = "absolute";
+    button.style.left = Math.random() * 80 + "%";
+    button.style.top = Math.random() * 60 + "%";
+    let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (currentSize + 2) + "px";
+}
+
+/* =========================
+   💎 YES PAGE
+========================= */
+function renderYesPage() {
+    document.getElementById("app").innerHTML = `
+        <div class="center">
+            <h1>You Said YES!!! 😍💖</h1>
+            <div class="ring">💍</div>
+            <p style="font-size:20px; line-height:1.8; max-width:700px; margin:auto;">
+                You chose me… and that means everything ❤️<br><br>
+                From this day forward, you're stuck with me forever 😌❤️💞<br>
+I promise to love you 💖, tease you playfully 😏💫, support you always 🤗🌟, protect you 🛡️🌹,<br>
+and build a beautiful future together 🏡✨🏖️.<br>
+Every single day with you will be my favorite adventure 🌄💑🎉.
+            </p>
+
+            <button onclick="unlockLetter()">Read My Heart 💌</button>
+            <button onclick="startGame()">Play With My Heart 🎮</button>
+            <button onclick="gentleGoodbye()">Stay In My Heart 🌙</button>
+        </div>
+    `;
+}
+function sayYes() {
+    confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+    setTimeout(renderYesPage, 800);
+}
+
+/* =========================
+   💌 LOVE LETTER
+========================= */
+function unlockLetter() {
+    document.getElementById("app").innerHTML = `
+        <div class="center scrollable">
+            <h1>💌 A Letter From My Soul 💌</h1>
+            <p style="font-size:20px; line-height:1.8; max-width:700px; margin:auto; text-align:left; padding:0 10px;">
+                My love ❤️,<br><br>
+                If I could gather every star in this sky 🌌✨, they still wouldn’t shine as brightly as your smile when you look at me. Your smile genuinely makes my whole day better.<br><br>
+                From the moment you came into my life, everything became brighter. 
+                You are my peace, my chaos, my happiness, and my favorite person.<br><br>
+                I promise to stand by you when life gets hard,<br>
+                laugh with you when life gets silly,<br>
+                and love you harder every single day.<br><br>
+                You are my today and all of my tomorrows. ❤️<br><br>
+                Forever yours.<br><br>
+                You are my best friend 🥰,<br>
+                My safe place 🏡,<br>
+                My forever. ❤️♾️<br><br>
+                And I promise… I’ll keep choosing you. Always.
+            </p>
+
+            <button onclick="renderYesPage()">Back To Our Forever 💖</button>
+        </div>
+    `;
+}
+
+/* =========================
+   🎮 MINI GAME
+========================= */
+function startGame() {
+    document.getElementById("app").innerHTML = `
+        <div class="center">
+            <h1>Catch The Hearts 💖</h1>
+            <p>Score 10 and you officially own my heart 😌</p>
+            <h2 id="score">Score: 0</h2>
+            <div id="gameArea"></div>
+        </div>
+    `;
+    let score = 0;
+    const gameArea = document.getElementById("gameArea");
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.fontSize = "30px";
+        heart.style.left = Math.random() * 90 + "%";
+        heart.style.top = "0px";
+        gameArea.appendChild(heart);
+        let fall = setInterval(() => {
+            heart.style.top = heart.offsetTop + 5 + "px";
+            if (heart.offsetTop > 350) {
+                heart.remove();
+                clearInterval(fall);
+            }
+        }, 30);
+        heart.onclick = () => {
+            score++;
+            document.getElementById("score").innerText = "Score: " + score;
+            heart.remove();
+            clearInterval(fall);
+            if (score >= 10) {
+                setTimeout(() => {
+                    alert("You won my heart forever 💖💍");
+                    renderYesPage();
+                }, 400);
+            }
+        };
+    }
+    const interval = setInterval(createHeart, 800);
+    const observer = new MutationObserver(() => {
+        clearInterval(interval);
+    });
+    observer.observe(document.getElementById("app"), { childList: true });
+}
+
+/* =========================
+   🌙 DRIFT PAGE
+========================= */
+function gentleGoodbye() {
+    document.getElementById("app").innerHTML = `
+        <div class="center">
+            <h1>Wherever You Go… 💖</h1>
+            <p style="font-size:20px; line-height:1.8; max-width:700px; margin:auto; text-align:center;">
+                Just remember, my heart is always yours.<br><br>
+                No matter where you wander, this little universe 🌌 will be patiently waiting for you.<br><br>
+                Even if we are apart for a moment, our hearts remain together ❤️
+            </p>
+
+            <button onclick="returnToStart()">Come Back To Me 💕</button>
+        </div>
+    `;
+}
+
+function returnToStart() {
+    location.reload();
+}
+</script>
+</body>
+</html>
